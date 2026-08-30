@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: skylark-bi-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MONDAY_API_TOKEN
+        sync: false
+      - key: AI_PROVIDER
+        value: anthropic
+      - key: AI_API_KEY
+        sync: false
+      - key: DEALS_BOARD_ID
+        value: "5030964337"
+      - key: WORK_ORDERS_BOARD_ID
+        value: "5030965488"
+      - key: CORS_ORIGINS
+        sync: false
